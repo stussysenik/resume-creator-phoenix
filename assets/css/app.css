@@ -1,0 +1,111 @@
+@import "tailwindcss" source(none);
+@source "../css";
+@source "../js";
+@source "../../lib/resume_creator_web";
+
+@plugin "../vendor/heroicons";
+
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+[data-phx-session], [data-phx-teleported-src] { display: contents }
+
+:root {
+  --rc-bg: #ffffff;
+  --rc-ink: #000000;
+  --rc-muted: rgba(0, 0, 0, 0.62);
+  --rc-faint: rgba(0, 0, 0, 0.46);
+  --rc-line: rgba(0, 0, 0, 0.1);
+  --rc-line-strong: rgba(0, 0, 0, 0.18);
+  --rc-hover: rgba(0, 0, 0, 0.04);
+  --rc-press: rgba(0, 0, 0, 0.08);
+  --rc-radius: 8px;
+  --rc-font: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body { margin: 0; padding: 0; background: var(--rc-bg); color: var(--rc-ink); font-family: var(--rc-font); }
+body { font-size: 15px; line-height: 1.5; }
+
+.rc-main { min-height: 100vh; }
+.rc-shell { max-width: 1360px; margin: 0 auto; padding: 24px; }
+
+.rc-topbar { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; padding-bottom: 16px; border-bottom: 1px solid var(--rc-line); margin-bottom: 24px; }
+.rc-kicker { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.02em; color: var(--rc-muted); text-transform: none; }
+.rc-title { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+.rc-topbar-actions { display: flex; align-items: center; gap: 12px; }
+.rc-saved { margin: 0; font-size: 12px; color: var(--rc-muted); }
+
+.rc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.rc-panel { border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: #fff; min-width: 0; }
+.rc-panel-head { padding: 16px 20px; border-bottom: 1px solid var(--rc-line); }
+.rc-panel-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+.rc-panel-head p { margin: 4px 0 0; font-size: 12px; color: var(--rc-muted); }
+
+.rc-form { padding: 4px 20px 20px; }
+.rc-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rc-line); }
+.rc-row-stack { grid-template-columns: 1fr; }
+.rc-row:last-of-type { border-bottom: 0; }
+
+.rc-form .fieldset { margin: 0; }
+.rc-form .label, .rc-label { display: block; margin: 0 0 6px; font-size: 12px; color: var(--rc-muted); font-weight: 500; }
+.rc-input { width: 100%; border: 1px solid var(--rc-line-strong); border-radius: 6px; padding: 10px 12px; font: inherit; color: var(--rc-ink); background: #fff; box-sizing: border-box; }
+.rc-input:focus { outline: 2px solid rgba(0,0,0,0.75); outline-offset: 1px; border-color: rgba(0,0,0,0.4); }
+.rc-textarea { resize: vertical; min-height: 88px; line-height: 1.55; }
+.rc-hint { margin: 6px 0 0; font-size: 12px; color: var(--rc-faint); }
+.rc-template-note { align-self: end; padding-bottom: 2px; }
+.rc-sub { margin: 6px 0 0; font-size: 12px; color: var(--rc-muted); }
+.rc-doc-cv .rc-doc-name { font-size: 30px; }
+
+.rc-form-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; }
+.rc-btn { appearance: none; border: 1px solid var(--rc-line-strong); background: #fff; color: var(--rc-ink); font: inherit; font-size: 13px; font-weight: 500; padding: 9px 14px; border-radius: 6px; cursor: pointer; }
+.rc-btn:hover { background: var(--rc-hover); }
+.rc-btn:active { background: var(--rc-press); }
+.rc-btn:focus-visible { outline: 2px solid rgba(0,0,0,0.75); outline-offset: 1px; }
+.rc-btn-primary { background: #000; color: #fff; border-color: #000; }
+.rc-btn-primary:hover { background: rgba(0,0,0,0.86); }
+.rc-btn-ghost { background: transparent; }
+
+.rc-preview { position: sticky; top: 24px; }
+.rc-doc { padding: 28px 32px 32px; }
+.rc-doc-head { padding-bottom: 18px; border-bottom: 1px solid var(--rc-line); margin-bottom: 18px; }
+.rc-doc-name { margin: 0; font-size: 32px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+.rc-doc-headline { margin: 8px 0 0; font-size: 15px; color: var(--rc-muted); }
+.rc-doc-contact { margin: 10px 0 0; font-size: 12px; color: var(--rc-muted); line-height: 1.6; }
+.rc-doc-section { padding: 14px 0; border-bottom: 1px solid var(--rc-line); }
+.rc-doc-section:last-child { border-bottom: 0; padding-bottom: 0; }
+.rc-doc-section h3 { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rc-muted); }
+.rc-doc-section p, .rc-doc-block { margin: 0; font-size: 14px; line-height: 1.65; color: rgba(0,0,0,0.88); white-space: normal; word-break: break-word; }
+
+.rc-form .text-error, .rc-form p.text-error { color: #000; font-size: 12px; margin-top: 6px; }
+.rc-form .input-error, .rc-form .textarea-error, .rc-form .select-error { border-color: rgba(0,0,0,0.8); }
+
+#flash-group { position: fixed; right: 16px; top: 16px; z-index: 50; display: flex; flex-direction: column; gap: 8px; }
+#flash-group .toast { position: static; }
+#flash-group .alert { border: 1px solid var(--rc-line-strong); background: #fff; color: #000; border-radius: 6px; padding: 10px 12px; font-size: 13px; box-shadow: none; width: min(320px, calc(100vw - 32px)); }
+#flash-group .alert-error { border-color: #000; }
+
+@media (max-width: 980px) {
+  .rc-grid { grid-template-columns: 1fr; }
+  .rc-preview { position: static; }
+}
+
+@media (max-width: 640px) {
+  .rc-shell { padding: 16px; }
+  .rc-topbar { flex-direction: column; align-items: flex-start; }
+  .rc-topbar-actions { width: 100%; justify-content: space-between; }
+  .rc-row { grid-template-columns: 1fr; gap: 12px; }
+  .rc-doc { padding: 20px; }
+  .rc-doc-name { font-size: 28px; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; }
+  .no-print, #flash-group { display: none !important; }
+  .rc-shell { max-width: none; padding: 0; }
+  .rc-grid { display: block; }
+  .rc-panel { border: 0; }
+  .rc-doc { padding: 0; }
+  .rc-doc-section, .rc-doc-head { break-inside: avoid; }
+}
